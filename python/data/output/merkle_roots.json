@@ -1,0 +1,10 @@
+{
+  "contract_name": "INPINITY",
+  "network": "Base",
+  "pi_merkle_root": "0x8ddc1d15ba311c23ab1908ce1561ed01bd69673b44ea0225827add0df8e82b34",
+  "phi_merkle_root": "0x57ed6816a3f6a381f72d30346a4c7c591122df1213f6f4cc263f5f9b251afde3",
+  "rows": 100,
+  "total_blocks": 10000,
+  "generated": "2026-03-01 11:34:19",
+  "description": "Merkle Roots f\u00fcr INPINITY Pyramide"
+}

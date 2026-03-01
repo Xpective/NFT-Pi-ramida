@@ -1,0 +1,8 @@
+# Python-Abhängigkeiten für INPINITY
+web3==6.15.1
+eth-account==0.11.0
+merkletools==1.0.3
+tqdm==4.66.1  # Für Fortschrittsbalken
+requests==2.31.0
+numpy==1.24.3
+pandas==2.0.3
