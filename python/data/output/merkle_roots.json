@@ -1,10 +1,10 @@
 {
   "contract_name": "INPINITY",
   "network": "Base",
-  "pi_merkle_root": "0x8ddc1d15ba311c23ab1908ce1561ed01bd69673b44ea0225827add0df8e82b34",
-  "phi_merkle_root": "0x57ed6816a3f6a381f72d30346a4c7c591122df1213f6f4cc263f5f9b251afde3",
+  "pi_merkle_root": "0x00eea87de11e763cab71bbe4f97e3c734fbd547835b803a9e1faade86b5d2e0e",
+  "phi_merkle_root": "0xccb319cb3455b7363b853fc26dc107ff019091d1ef776308fa2df287128b2463",
   "rows": 100,
   "total_blocks": 10000,
-  "generated": "2026-03-01 11:34:19",
-  "description": "Merkle Roots f\u00fcr INPINITY Pyramide"
+  "generated": "2026-03-02 07:33:56",
+  "description": "Merkle Roots f\u00fcr INPINITY Pyramide (OZ-kompatibel)"
 }

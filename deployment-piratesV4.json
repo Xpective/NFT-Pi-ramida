@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-06T13:25:42.030Z",
+  "network": "baseMainnet",
+  "deployer": "0xcBC1cf1159B4Db5B407684fdE0E9E635E9e3726f",
+  "farmingV4": "0xa7F093c893aeF7dA632e5Fa23971ad3C00Cc5bEd",
+  "piratesV4": {
+    "address": "0x393726fc6f54A07bca710ed7F1c93491CE7daF03",
+    "blockNumber": 43007097,
+    "txHash": "0x4e4a476222e4a0dc74a8955dc42526f2da72b4d319ea76a5b7b98758fd2e4435"
+  },
+  "addresses": {
+    "inpinityNFT": "0x277a0D5864293C78d7387C54B48c35D5E9578Ab1",
+    "piratesV3": "0xC3544804cea908b8Ac6752B4F47609e1c22DaF5d",
+    "pitroneToken": "0x7240Ec5B3Ba944888E186c74D0f8B4F5F71c9AE8",
+    "treasury": "0xcBC1cf1159B4Db5B407684fdE0E9E635E9e3726f"
+  },
+  "mercenaryV2": "0xFEa09ccA75dbc63cc8053739A61777Bd13fC6Bc2"
+}

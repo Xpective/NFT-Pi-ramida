@@ -1,22 +1,11 @@
 const hre = require("hardhat");
 
 async function main() {
-  console.log("💰 Deploye PitroneToken...");
-  console.log("========================");
-  
-  const gasSettings = {
-    maxFeePerGas: ethers.utils.parseUnits("0.2", "gwei"),
-    maxPriorityFeePerGas: ethers.utils.parseUnits("0.2", "gwei")
-  };
-  
-  console.log("\n💰 Deploye PitroneToken...");
+  console.log("🚀 Deploye neuen PitroneToken (v2)...");
   const PitroneToken = await hre.ethers.getContractFactory("PitroneToken");
-  const pitrone = await PitroneToken.deploy(gasSettings);
+  const pitrone = await PitroneToken.deploy();
   await pitrone.deployed();
-  const pitroneAddress = pitrone.address;
-  
-  console.log("✅ PitroneToken deployed unter:", pitroneAddress);
-  console.log("\n💰 Gesamtmenge: 314.159.265.359 PIT (π × 10¹¹)");
+  console.log("✅ PitroneToken v2 deployed unter:", pitrone.address);
 }
 
 main().catch(console.error);

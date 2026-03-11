@@ -2,27 +2,12 @@ const hre = require("hardhat");
 
 async function main() {
   console.log("🤝 Deploye PartnershipV1...");
-  console.log("========================");
-  
-  const nftAddress = "0x067295023b2d5Fa563b3ffAC1C28D584e153447f";
-  const farmingAddress = "0x8d76e0F0c1eFbb6C2cf192567095a759363b4BdA";
-  
-  console.log("\n📋 Verwendete Adressen:");
-  console.log("InpinityNFT:", nftAddress);
-  console.log("FarmingV1:  ", farmingAddress);
-  
-  const gasSettings = {
-    maxFeePerGas: ethers.utils.parseUnits("0.2", "gwei"),
-    maxPriorityFeePerGas: ethers.utils.parseUnits("0.2", "gwei")
-  };
-  
-  console.log("\n🤝 Deploye PartnershipV1...");
+  const nftAddress = "0x277a0D5864293C78d7387C54B48c35D5E9578Ab1";
+  const farmingAddress = "0xd9722fB6e9b8e71399A970d4e8F4D628C532E94f";
   const PartnershipV1 = await hre.ethers.getContractFactory("PartnershipV1");
-  const partnership = await PartnershipV1.deploy(nftAddress, farmingAddress, gasSettings);
+  const partnership = await PartnershipV1.deploy(nftAddress, farmingAddress);
   await partnership.deployed();
-  const partnershipAddress = partnership.address;
-  
-  console.log("✅ PartnershipV1 deployed unter:", partnershipAddress);
+  console.log("✅ PartnershipV1 deployed unter:", partnership.address);
 }
 
 main().catch(console.error);

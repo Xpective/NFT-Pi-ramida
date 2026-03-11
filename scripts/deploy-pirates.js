@@ -2,48 +2,12 @@ const hre = require("hardhat");
 
 async function main() {
   console.log("🏴‍☠️ Deploye PiratesV1...");
-  console.log("========================");
-  
-  // Adressen der bereits deployten Contracts
-  const nftAddress = "0x067295023b2d5Fa563b3ffAC1C28D584e153447f";
-  const farmingAddress = "0x8d76e0F0c1eFbb6C2cf192567095a759363b4BdA";
-  
-  console.log("\n📋 Verwendete Adressen:");
-  console.log("InpinityNFT:", nftAddress);
-  console.log("FarmingV1:  ", farmingAddress);
-  
-  // Gas-Einstellungen für Base Mainnet
-  const gasSettings = {
-    maxFeePerGas: ethers.utils.parseUnits("0.2", "gwei"),
-    maxPriorityFeePerGas: ethers.utils.parseUnits("0.2", "gwei")
-  };
-  
-  // PiratesV1 deployen
-  console.log("\n🏴‍☠️ Deploye PiratesV1...");
+  const nftAddress = "0x277a0D5864293C78d7387C54B48c35D5E9578Ab1";
+  const farmingAddress = "0xd9722fB6e9b8e71399A970d4e8F4D628C532E94f";
   const PiratesV1 = await hre.ethers.getContractFactory("PiratesV1");
-  const pirates = await PiratesV1.deploy(
-    nftAddress,
-    farmingAddress,
-    gasSettings
-  );
+  const pirates = await PiratesV1.deploy(nftAddress, farmingAddress);
   await pirates.deployed();
-  const piratesAddress = pirates.address;
-  console.log("✅ PiratesV1 deployed unter:", piratesAddress);
-  
-  console.log("\n" + "=".repeat(50));
-  console.log("🎉 PIRATESV1 IST LIVE!");
-  console.log("=".repeat(50));
-  console.log("\n📋 Zusammenfassung:");
-  console.log("InpinityNFT: ", nftAddress);
-  console.log("FarmingV1:   ", farmingAddress);
-  console.log("PiratesV1:   ", piratesAddress);
-  
-  console.log("\n🔗 Auf Basescan ansehen:");
-  console.log("https://basescan.org/address/" + piratesAddress);
-  
-  // Optional: Kurze Wartezeit für nächsten Deployment
-  console.log("\n⏳ Warte 30 Sekunden für nächsten Deployment...");
-  await new Promise(resolve => setTimeout(resolve, 30000));
+  console.log("✅ PiratesV1 deployed unter:", pirates.address);
 }
 
 main().catch(console.error);

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-03-06T13:17:39.662Z",
+  "network": "baseMainnet",
+  "deployer": "0xcBC1cf1159B4Db5B407684fdE0E9E635E9e3726f",
+  "farmingV4": {
+    "address": "0xa7F093c893aeF7dA632e5Fa23971ad3C00Cc5bEd",
+    "blockNumber": 43006854,
+    "txHash": "0x4846f87b9658388bf1482a5ba0e44cb3f4c52eac3cdc4bbb802b9549ff11af50"
+  },
+  "addresses": {
+    "inpinityNFT": "0x277a0D5864293C78d7387C54B48c35D5E9578Ab1",
+    "resourceToken": "0x71E76a6065197acdd1a4d6B736712F80D1Fd3D8b",
+    "inpiToken": "0x232FB12582ac10d5fAd97e9ECa22670e8Ba67d0D",
+    "treasury": "0xcBC1cf1159B4Db5B407684fdE0E9E635E9e3726f"
+  }
+}

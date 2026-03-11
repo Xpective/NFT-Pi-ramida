@@ -1,17 +1,15 @@
 require("@nomiclabs/hardhat-waffle");
+require("@nomiclabs/hardhat-ethers");
 require("@nomiclabs/hardhat-etherscan");
 require("dotenv").config();
 
-/** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: {
     version: "0.8.24",
     settings: {
-      optimizer: {
-        enabled: true,
-        runs: 200
-      },
-      viaIR: true  // DAS löst den Stack-too-deep Fehler!
+      optimizer: { enabled: true, runs: 200 },
+      viaIR: true, // Aktiviert den IR-basierten Code-Generator (behebt Stack-too-deep)
+      evmVersion: "cancun"
     }
   },
   networks: {
@@ -23,23 +21,17 @@ module.exports = {
   },
   etherscan: {
     apiKey: {
-      baseMainnet: process.env.BASESCAN_API_KEY
+      baseMainnet: process.env.BASESCAN_API_KEY || ""
     },
     customChains: [
       {
         network: "baseMainnet",
         chainId: 8453,
         urls: {
-          apiURL: "https://api.basescan.org/api",
+          apiURL: "https://api.etherscan.io/v2/api?chainid=8453",
           browserURL: "https://basescan.org"
         }
       }
     ]
-  },
-  paths: {
-    sources: "./contracts",
-    tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts"
   }
 };
