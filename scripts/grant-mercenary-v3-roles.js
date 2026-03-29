@@ -1,24 +1,41 @@
 const hre = require("hardhat");
 
+const RESOURCE_TOKEN_ADDRESS = "0x71E76a6065197acdd1a4d6B736712F80D1Fd3D8b";
+const MERCENARY_V4_ADDRESS = "0x484d4ae1C70c938a4819B04d4b08DCBFf9639094";
+
+const RESOURCE_ABI = [
+  "function MINTER_ROLE() view returns (bytes32)",
+  "function grantRole(bytes32 role, address account) external"
+];
+
 async function main() {
-  const PIRATES_V6_ADDRESS = "0xc3A9c40fE8664A0aa9243a8DEe27ADf4E4f9e731";
-  const MERCENARY_V3_ADDRESS = "0xC0C81D6625101bE19edEdF6C85a72A1A69DAecbF";
-
-  const abi = [
-    "function setMercenaryContract(address _mercenary) external"
-  ];
-
   const [signer] = await hre.ethers.getSigners();
-  const pirates = new hre.ethers.Contract(PIRATES_V6_ADDRESS, abi, signer);
 
-  const tx = await pirates.setMercenaryContract(MERCENARY_V3_ADDRESS);
-  console.log("setMercenary tx sent:", tx.hash);
+  const resource = new hre.ethers.Contract(
+    RESOURCE_TOKEN_ADDRESS,
+    RESOURCE_ABI,
+    signer
+  );
+
+  const minterRole = await resource.MINTER_ROLE();
+
+  const feeData = await hre.ethers.provider.getFeeData();
+
+  const tx = await resource.grantRole(minterRole, MERCENARY_V4_ADDRESS, {
+    maxFeePerGas: feeData.maxFeePerGas
+      ? feeData.maxFeePerGas.mul(12).div(10)
+      : undefined,
+    maxPriorityFeePerGas: feeData.maxPriorityFeePerGas
+      ? feeData.maxPriorityFeePerGas.mul(12).div(10)
+      : undefined
+  });
+
+  console.log("MINTER tx sent:", tx.hash);
   await tx.wait();
-
-  console.log("PiratesV6 updated to MercenaryV3:", MERCENARY_V3_ADDRESS);
+  console.log("MINTER_ROLE granted to:", MERCENARY_V4_ADDRESS);
 }
 
 main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
-}); 
+});
